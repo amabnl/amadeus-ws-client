@@ -155,6 +155,40 @@ Travel_OrderPay
 
     $response = $client->travelOrderPay($opt);
 
+Pay with a credit card (``seriesCode``, payer details, ``paymentTrxChannelCode`` and ``cardHolderAddress`` are optional):
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\TravelOrderPayOptions;
+
+    $opt = new TravelOrderPayOptions([
+        'orderId' => 'AA12345',
+        'ownerCode' => 'AA',
+        'amount' => 249.45,
+        'currencyCode' => 'USD',
+        'type' => TravelOrderPayOptions::PAYMENT_TYPE_CREDIT_CARD,
+        'cardVendorCode' => 'VI',
+        'cardNumber' => '4111111111111111',
+        'seriesCode' => '123',
+        'cardHolderName' => 'JOHN DOE',
+        'expirationDate' => '1229',
+        'paymentTrxChannelCode' => 'MO',
+        'payerFirstName' => 'John',
+        'payerLastName' => 'Doe',
+        'payerEmail' => 'john.doe@example.com',
+        'cardHolderAddress' => [
+            'street' => '1 Main Street',
+            'building' => 'Suite 100',
+            'postalCode' => '10001',
+            'city' => 'New York',
+            'state' => 'NY',
+            'country' => 'United States',
+            'countryCode' => 'US',
+        ],
+    ]);
+
+    $response = $client->travelOrderPay($opt);
+
 ------------------
 Travel_OrderCancel
 ------------------

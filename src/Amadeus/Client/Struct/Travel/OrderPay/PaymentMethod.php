@@ -18,10 +18,17 @@ class PaymentMethod
     public $Cash;
 
     /**
-     * @param Cash|null $cash
+     * @var PaymentCard|null
      */
-    public function __construct($cash)
+    public $PaymentCard;
+
+    /**
+     * @param Cash|null $cash
+     * @param PaymentCard|null $paymentCard
+     */
+    public function __construct($cash = null, $paymentCard = null)
     {
         $this->Cash = $cash;
+        $this->PaymentCard = $paymentCard;
     }
 }
