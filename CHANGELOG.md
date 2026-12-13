@@ -1,5 +1,5 @@
 ## Unreleased
-* Travel_OrderPay: add support for credit card payment (PaymentCard, PayerContactInfo, SecurePaymentVersion2) - ahmedsalim-flyakeed
+* Travel_OrderPay: add support for credit card payment (PaymentCard, PayerContactInfo, SecurePaymentVersion2) (https://github.com/amabnl/amadeus-ws-client/pull/505) - ahmedsalim-flyakeed
 
 ## Release 2.3.4 (8 Oct 2026)
 * New message (NDC): Travel_OrderReshop (https://github.com/amabnl/amadeus-ws-client/pull/504) - ahmedsalim-flyakeed
