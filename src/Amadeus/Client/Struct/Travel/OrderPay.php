@@ -5,6 +5,9 @@ namespace Amadeus\Client\Struct\Travel;
 use Amadeus\Client\RequestOptions\TravelOrderPayOptions;
 use Amadeus\Client\Struct\BaseWsMessage;
 use Amadeus\Client\Struct\Travel\OrderPay\Amount;
+use Amadeus\Client\Struct\Travel\OrderPay\PayerContactInfo;
+use Amadeus\Client\Struct\Travel\OrderPay\PaymentCard;
+use Amadeus\Client\Struct\Travel\OrderPay\SecurePaymentVersion2;
 use Amadeus\Client\Struct\Travel\OrderPay\Cash;
 use Amadeus\Client\Struct\Travel\OrderPay\PaymentMethod;
 
@@ -33,7 +36,9 @@ class OrderPay extends BaseWsMessage
             new OrderPay\PaymentInfo(
                 new Amount($options->amount, $options->currencyCode),
                 $options->type,
-                $this->getPaymentMethod($options->type)
+                $this->getPaymentMethod($options),
+                $this->getPayerContactInfo($options),
+                $this->getSecurePayment($options)
             ),
             new Order(
                 $options->orderId,
@@ -43,17 +48,65 @@ class OrderPay extends BaseWsMessage
     }
 
     /**
-     * @param string $type
+     * @param TravelOrderPayOptions $options
      * @return PaymentMethod
      */
-    private function getPaymentMethod($type)
+    private function getPaymentMethod($options)
     {
         $cash = null;
+        $paymentCard = null;
 
-        if ($type === PaymentMethod::TYPE_CASH) {
+        if ($options->type === PaymentMethod::TYPE_CASH) {
             $cash = new Cash(true);
+        } elseif ($options->type === TravelOrderPayOptions::PAYMENT_TYPE_CREDIT_CARD) {
+            $paymentCard = new PaymentCard(
+                $options->cardVendorCode,
+                $options->cardNumber,
+                $options->seriesCode,
+                $options->cardHolderName,
+                $options->expirationDate,
+                $options->cardHolderAddress
+            );
         }
 
-        return new PaymentMethod($cash);
+        return new PaymentMethod($cash, $paymentCard);
+    }
+
+    /**
+     * @param TravelOrderPayOptions $options
+     * @return PayerContactInfo|null
+     */
+    private function getPayerContactInfo($options)
+    {
+        if ($options->type !== TravelOrderPayOptions::PAYMENT_TYPE_CREDIT_CARD) {
+            return null;
+        }
+
+        if (empty($options->payerFirstName) && empty($options->payerLastName)) {
+            return null;
+        }
+
+        return new PayerContactInfo(
+            $options->payerFirstName,
+            $options->payerLastName,
+            $options->payerEmail
+        );
+    }
+
+    /**
+     * @param TravelOrderPayOptions $options
+     * @return SecurePaymentVersion2|null
+     */
+    private function getSecurePayment($options)
+    {
+        if ($options->type !== TravelOrderPayOptions::PAYMENT_TYPE_CREDIT_CARD) {
+            return null;
+        }
+
+        if (empty($options->paymentTrxChannelCode)) {
+            return null;
+        }
+
+        return new SecurePaymentVersion2($options->paymentTrxChannelCode);
     }
 }
