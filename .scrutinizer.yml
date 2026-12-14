@@ -33,9 +33,9 @@ build:
       - vendor/bin/phpunit
 
   nodes:
-#    php85:
-#      environment:
-#        php: 8.5.2
+    php85:
+      environment:
+        php: 8.5.13
 
     php84:
       environment:
