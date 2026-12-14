@@ -55,7 +55,7 @@ Once the client is installed, read the [About &amp; Get Started](docs/about-get-
 
 # Release history
 
-The current release is version 2.3.4.
+The current release is version 2.3.5.
 
 See the [Changelog](CHANGELOG.md).
 

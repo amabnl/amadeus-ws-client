@@ -1,4 +1,6 @@
 ## Unreleased
+
+## Release 2.3.5 (14 Dec 2026)
 * Travel_OrderPay: add support for credit card payment (PaymentCard, PayerContactInfo, SecurePaymentVersion2) (https://github.com/amabnl/amadeus-ws-client/pull/505) - ahmedsalim-flyakeed
 
 ## Release 2.3.4 (8 Oct 2026)
