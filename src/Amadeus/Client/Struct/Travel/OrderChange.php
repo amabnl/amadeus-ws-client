@@ -33,7 +33,8 @@ class OrderChange extends BaseWsMessage
             new Order(
                 $options->orderId,
                 $options->ownerCode
-            )
+            ),
+            $options->paymentInfo
         );
     }
 }

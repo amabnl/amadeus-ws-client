@@ -31,16 +31,26 @@ class Request
     public $Order;
 
     /**
+     * Payment for the added items when the order is already paid / ticketed
+     * ("Cross sell post issuance - instant payment").
+     *
+     * @var PaymentInfo|null
+     */
+    public $PaymentInfo;
+
+    /**
      * @param RequestOptions\Travel\OrderChange\AcceptChange|null $acceptChange
      * @param RequestOptions\Travel\OrderChange\UpdateOrderItem|null $updateOrderItem
      * @param RequestOptions\Travel\DataList[] $dataLists
      * @param Order $order
+     * @param RequestOptions\Travel\OrderChange\PaymentInfo|null $paymentInfo
      */
     public function __construct(
         $acceptChange,
         $updateOrderItem,
         array $dataLists,
-        Order $order
+        Order $order,
+        $paymentInfo = null
     ) {
         $this->ChangeOrder = new ChangeOrder();
 
@@ -83,6 +93,10 @@ class Request
 
         $this->loadDataLists($dataLists);
         $this->Order = $order;
+
+        if ($paymentInfo) {
+            $this->PaymentInfo = PaymentInfo::fromOptions($paymentInfo);
+        }
     }
 
     /**
