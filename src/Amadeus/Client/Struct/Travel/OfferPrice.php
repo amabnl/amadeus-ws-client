@@ -26,6 +26,10 @@ class OfferPrice extends BaseWsMessage
     public function __construct(TravelOfferPriceOptions $options)
     {
         $this->Party = new Party($options->party);
-        $this->Request = new OfferPrice\Request($options->dataLists, $options->pricedOffer);
+        $this->Request = new OfferPrice\Request(
+            $options->dataLists,
+            $options->pricedOffer,
+            $options->shoppingCriteria
+        );
     }
 }
