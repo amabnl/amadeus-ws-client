@@ -3,8 +3,11 @@
 namespace Amadeus\Client\Struct\Travel;
 
 use Amadeus\Client\RequestOptions\TravelSeatAvailabilityOptions;
+use Amadeus\Client\RequestOptions\Travel\SeatAvailability\Pax as RequestPax;
 use Amadeus\Client\Struct\BaseWsMessage;
 use Amadeus\Client\Struct\Travel\SeatAvailability\Offer;
+use Amadeus\Client\Struct\Travel\SeatAvailability\Pax;
+use Amadeus\Client\Struct\Travel\SeatAvailability\Paxs;
 
 /**
  * Travel_SeatAvailability message structure
@@ -47,6 +50,19 @@ class SeatAvailability extends BaseWsMessage
 
         if ($shoppingResponseId = $options->shoppingResponseId) {
             $this->Request->setShoppingResponse(new ShoppingResponse($shoppingResponseId));
+        }
+
+        if (!empty($options->paxs)) {
+            $this->Request->setPaxs(
+                new Paxs(
+                    array_map(
+                        static function (RequestPax $pax) {
+                            return new Pax($pax);
+                        },
+                        $options->paxs
+                    )
+                )
+            );
         }
     }
 }
