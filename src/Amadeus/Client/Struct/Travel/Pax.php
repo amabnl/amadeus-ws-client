@@ -69,8 +69,7 @@ class Pax
         $contactInfo,
         $paxRefID = null,
         $identityDocs = null
-    )
-    {
+    ) {
         $this->PaxID = $paxId;
         $this->PTC = $ptc;
         $this->Birthdate = $birthdate;
