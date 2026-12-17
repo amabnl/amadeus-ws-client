@@ -42,10 +42,15 @@ class HandlerTravel extends StandardResponseHandler
         $error = isset($response->responseObject->Error) ? $response->responseObject->Error : null;
         $rawErrors = [];
 
-        if ($error === null) {
-            $rawErrors = isset($response->responseObject->Errors->Error)
-                ? $response->responseObject->Errors->Error
-                : [];
+        if ($error === null && isset($response->responseObject->Errors)) {
+            $errors = $response->responseObject->Errors;
+            if (isset($errors->Error)) {
+                // <Errors><Error><Code/><DescText/></Error></Errors>
+                $rawErrors = $errors->Error;
+            } else {
+                // <Errors><Code/><DescText/></Errors> (Errors is the ErrorType itself, maxOccurs > 1)
+                $rawErrors = $errors;
+            }
             if (!is_array($rawErrors)) {
                 $rawErrors = [$rawErrors];
             }
