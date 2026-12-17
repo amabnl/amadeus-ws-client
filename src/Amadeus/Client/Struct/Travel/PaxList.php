@@ -34,7 +34,8 @@ class PaxList
                 $individual = new Individual(
                     $requestPax->firstName,
                     $requestPax->lastName,
-                    $requestPax->genderCode
+                    $requestPax->genderCode,
+                    $requestPax->title
                 );
             }
 
