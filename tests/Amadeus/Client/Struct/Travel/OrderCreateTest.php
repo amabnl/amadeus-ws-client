@@ -89,7 +89,8 @@ class OrderCreateTest extends BaseTestCase
         $this->assertEquals('Doe', $message->Request->DataLists->PaxList->Pax[0]->Individual->Surname);
         $this->assertEquals('5552225555', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->Phone->PhoneNumber);
         $this->assertEquals('example@test.com', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->EmailAddress->EmailAddressText);
-        $this->assertEquals('HOME', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->EmailAddress->LabelText);
+        $this->assertEquals('Home', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->Phone->LabelText);
+        $this->assertObjectNotHasProperty('LabelText', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->EmailAddress);
         $this->assertTrue($message->Request->DataLists->PaxList->Pax[0]->ContactInfo->ContactRefusedInd);
 
         $this->assertEquals('ShopRef1', $message->Request->CreateOrder->SelectedOffer->ShoppingResponseRefID);
