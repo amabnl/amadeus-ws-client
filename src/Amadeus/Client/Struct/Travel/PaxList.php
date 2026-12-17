@@ -42,8 +42,8 @@ class PaxList
 
             if (($phoneNumber = $requestPax->phoneNumber) && ($email = $requestPax->email)) {
                 $contactInfo = new ContactInfo(
-                    new Phone($phoneNumber),
-                    new EmailAddress('HOME', $email),
+                    new Phone($phoneNumber, $requestPax->phoneLabel ?: 'Home'),
+                    new EmailAddress($email),
                     $requestPax->passengerContactRefused,
                 );
             }
