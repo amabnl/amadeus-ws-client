@@ -2,6 +2,8 @@
 
 namespace Amadeus\Client\Struct\Travel\OrderChange;
 
+use Amadeus\Client\Struct\Travel\OfferPrice\SelectedAlaCarteOfferItem;
+
 /**
  * SelectedOfferItem
  *
@@ -16,9 +18,18 @@ class SelectedOfferItem
     public $OfferItemRefID;
 
     /**
-     * @var string
+     * @var string[]
      */
     public $PaxRefID;
+
+    /**
+     * Property name must match the XSD element exactly (capital "L"):
+     * SoapClient matches property names case-sensitively and silently
+     * drops anything that does not match.
+     *
+     * @var SelectedAlaCarteOfferItem|null
+     */
+    public $SelectedALaCarteOfferItem;
 
     /**
      * @var SelectedSeat
@@ -27,12 +38,17 @@ class SelectedOfferItem
 
     /**
      * @param string $offerItemRefId
-     * @param string $paxRefId
+     * @param string|string[] $paxRefId
      */
     public function __construct($offerItemRefId, $paxRefId)
     {
         $this->OfferItemRefID = $offerItemRefId;
         $this->PaxRefID = $paxRefId;
+    }
+
+    public function setSelectedAlaCarteOfferItem(SelectedAlaCarteOfferItem $selectedAlaCarteOfferItem)
+    {
+        $this->SelectedALaCarteOfferItem = $selectedAlaCarteOfferItem;
     }
 
     public function setSelectedSeat(SelectedSeat $selectedSeat)
