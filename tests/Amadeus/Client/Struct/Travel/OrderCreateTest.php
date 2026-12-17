@@ -24,6 +24,7 @@ namespace Test\Amadeus\Client\Struct\Travel;
 
 use Amadeus\Client\RequestOptions\Travel as RequestOptions;
 use Amadeus\Client\RequestOptions\TravelOrderCreateOptions;
+use Amadeus\Client\Struct\Travel\IdentityDoc;
 use Amadeus\Client\Struct\Travel\OrderCreate;
 use Test\Amadeus\BaseTestCase;
 
@@ -98,5 +99,73 @@ class OrderCreateTest extends BaseTestCase
         $this->assertEquals('OfferRef1', $message->Request->CreateOrder->SelectedOffer->OfferID);
         $this->assertEquals('ItemRef1', $message->Request->CreateOrder->SelectedOffer->SelectedOfferItem[0]->OfferItemID);
         $this->assertEquals(['T1'], $message->Request->CreateOrder->SelectedOffer->SelectedOfferItem[0]->PaxRefID);
+        $this->assertNull($message->Request->DataLists->PaxList->Pax[0]->IdentityDoc);
+    }
+
+    public function testCanMakeOrderCreateWithIdentityDoc()
+    {
+        $opt = new TravelOrderCreateOptions([
+            'dataLists' => [
+                new RequestOptions\DataList([
+                    'paxList' => new RequestOptions\PaxList([
+                        'pax' => [
+                            new RequestOptions\Pax([
+                                'paxId' => 'T1',
+                                'ptc' => 'ADT',
+                                'dob' => new \DateTime('1990-01-01'),
+                                'genderCode' => 'M',
+                                'firstName' => 'John',
+                                'lastName' => 'Doe',
+                                'identityDocs' => [
+                                    new RequestOptions\IdentityDoc([
+                                        'identityDocID' => 'P1234567',
+                                        'identityDocTypeCode' => 'PT',
+                                        'issuingCountryCode' => 'SA',
+                                        'citizenshipCountryCode' => 'SA',
+                                        'givenName' => 'John',
+                                        'surname' => 'Doe',
+                                        'issueDate' => new \DateTime('2020-05-01'),
+                                        'expiryDate' => '2030-04-30',
+                                        'birthdate' => new \DateTime('1990-01-01'),
+                                        'genderCode' => 'M',
+                                    ]),
+                                ],
+                            ]),
+                        ],
+                    ]),
+                ]),
+            ],
+            'pricedOffer' => new RequestOptions\PricedOffer([
+                'selectedOffer' => new RequestOptions\SelectedOffer([
+                    'offerRefID' => 'OfferRef1',
+                    'ownerCode' => 'AA',
+                    'shoppingResponseRefID' => 'ShopRef1',
+                    'selectedOfferItems' => [
+                        new RequestOptions\SelectedOfferItem([
+                            'offerItemRefId' => 'ItemRef1',
+                            'paxRefId' => ['T1'],
+                        ]),
+                    ],
+                ]),
+            ]),
+        ]);
+
+        $message = new OrderCreate($opt);
+
+        $docs = $message->Request->DataLists->PaxList->Pax[0]->IdentityDoc;
+
+        $this->assertCount(1, $docs);
+        $this->assertInstanceOf(IdentityDoc::class, $docs[0]);
+        $this->assertEquals('P1234567', $docs[0]->IdentityDocID);
+        $this->assertEquals('PT', $docs[0]->IdentityDocTypeCode);
+        $this->assertEquals('SA', $docs[0]->IssuingCountryCode);
+        $this->assertEquals('SA', $docs[0]->CitizenshipCountryCode);
+        $this->assertNull($docs[0]->ResidenceCountryCode);
+        $this->assertEquals('John', $docs[0]->GivenName);
+        $this->assertEquals('Doe', $docs[0]->Surname);
+        $this->assertEquals('2020-05-01', $docs[0]->IssueDate);
+        $this->assertEquals('2030-04-30', $docs[0]->ExpiryDate);
+        $this->assertEquals('1990-01-01', $docs[0]->Birthdate);
+        $this->assertEquals('M', $docs[0]->GenderCode);
     }
 }
