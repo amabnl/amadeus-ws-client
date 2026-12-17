@@ -8,7 +8,9 @@ use Amadeus\Client\RequestOptions\Travel\SelectedOffer;
 class UpdateOrderItem extends LoadParamsFromArray
 {
     /**
-     * @var SelectedOffer
+     * One offer, or several (SelectedOffer is maxOccurs=unbounded in the XSD).
+     *
+     * @var SelectedOffer|SelectedOffer[]
      */
     public $offer;
 }

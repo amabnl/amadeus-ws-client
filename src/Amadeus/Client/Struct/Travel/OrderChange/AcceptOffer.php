@@ -11,15 +11,15 @@ namespace Amadeus\Client\Struct\Travel\OrderChange;
 class AcceptOffer
 {
     /**
-     * @var SelectedOffer
+     * @var SelectedOffer[]
      */
     public $SelectedOffer;
 
     /**
-     * @param SelectedOffer $selectedOffer
+     * @param SelectedOffer|SelectedOffer[] $selectedOffer
      */
-    public function __construct(SelectedOffer $selectedOffer)
+    public function __construct($selectedOffer)
     {
-        $this->SelectedOffer = $selectedOffer;
+        $this->SelectedOffer = is_array($selectedOffer) ? array_values($selectedOffer) : [$selectedOffer];
     }
 }
