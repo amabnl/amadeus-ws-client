@@ -21,19 +21,19 @@ class Offer
     public $OwnerCode;
 
     /**
-     * @var OfferItem
+     * @var OfferItem[]
      */
-    public $OfferItem;
+    public $OfferItem = [];
 
     /**
      * @param string $offerId
      * @param string $ownerCode
-     * @param OfferItem $offerItem
+     * @param OfferItem|OfferItem[] $offerItem
      */
-    public function __construct($offerId, $ownerCode, OfferItem $offerItem)
+    public function __construct($offerId, $ownerCode, $offerItem)
     {
         $this->OfferID = $offerId;
         $this->OwnerCode = $ownerCode;
-        $this->OfferItem = $offerItem;
+        $this->OfferItem = is_array($offerItem) ? $offerItem : [$offerItem];
     }
 }
