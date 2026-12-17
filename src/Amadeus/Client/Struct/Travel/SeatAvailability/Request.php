@@ -22,6 +22,11 @@ class Request
      */
     public $ShoppingResponse;
 
+    /**
+     * @var Paxs
+     */
+    public $Paxs;
+
     public function __construct(CoreRequest $coreRequest)
     {
         $this->CoreRequest = $coreRequest;
@@ -30,5 +35,10 @@ class Request
     public function setShoppingResponse(ShoppingResponse $ShoppingResponse)
     {
         $this->ShoppingResponse = $ShoppingResponse;
+    }
+
+    public function setPaxs(Paxs $Paxs)
+    {
+        $this->Paxs = $Paxs;
     }
 }
