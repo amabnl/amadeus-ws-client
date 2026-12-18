@@ -5,6 +5,7 @@ namespace Amadeus\Client\Struct\Travel\OfferPrice;
 use Amadeus\Client\RequestOptions\Travel as TravelRequest;
 use Amadeus\Client\Struct\Travel\AbstractOfferRequest;
 use Amadeus\Client\Struct\Travel\PricedOffer;
+use Amadeus\Client\Struct\Travel\ShoppingCriteria;
 
 /**
  * Request
@@ -20,13 +21,26 @@ class Request extends AbstractOfferRequest
     public $PricedOffer;
 
     /**
+     * @var ShoppingCriteria|null
+     */
+    public $ShoppingCriteria;
+
+    /**
      * @param TravelRequest\DataList[] $requestDataLists
      * @param TravelRequest\PricedOffer $requestPricedOffer
+     * @param TravelRequest\ShoppingCriteria|null $requestShoppingCriteria
      */
-    public function __construct(array $requestDataLists, TravelRequest\PricedOffer $requestPricedOffer)
-    {
+    public function __construct(
+        array $requestDataLists,
+        TravelRequest\PricedOffer $requestPricedOffer,
+        ?TravelRequest\ShoppingCriteria $requestShoppingCriteria = null
+    ) {
         $this->loadDataLists($requestDataLists);
         $this->PricedOffer = $this->makePricedOffer($requestPricedOffer);
+
+        if ($requestShoppingCriteria !== null) {
+            $this->ShoppingCriteria = new ShoppingCriteria($requestShoppingCriteria);
+        }
     }
 
     /**

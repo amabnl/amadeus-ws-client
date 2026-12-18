@@ -4,6 +4,7 @@ namespace Amadeus\Client\RequestOptions;
 
 use Amadeus\Client\RequestOptions\Travel\DataList;
 use Amadeus\Client\RequestOptions\Travel\PricedOffer;
+use Amadeus\Client\RequestOptions\Travel\ShoppingCriteria;
 
 /**
  * Travel_OfferPrice Request Options
@@ -22,6 +23,11 @@ class TravelOfferPriceOptions extends AbstractTravelOptions
      * @var PricedOffer
      */
     public $pricedOffer;
+
+    /**
+     * @var ShoppingCriteria|null
+     */
+    public $shoppingCriteria;
 
     /**
      * @var string Existing offer id
