@@ -27,6 +27,13 @@ class Pax extends LoadParamsFromArray
     public $genderCode;
 
     /**
+     * Name title (e.g. MR, MS, MSTR, MISS) - required by some carriers (e.g. IndiGo/6E).
+     *
+     * @var string|null
+     */
+    public $title;
+
+    /**
      * @var string
      */
     public $firstName;
