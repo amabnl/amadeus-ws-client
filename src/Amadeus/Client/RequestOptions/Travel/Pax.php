@@ -55,4 +55,11 @@ class Pax extends LoadParamsFromArray
      * @var string|null
      */
     public $paxRefId;
+
+    /**
+     * Identity document(s) - optional.
+     *
+     * @var IdentityDoc[]|null
+     */
+    public $identityDocs;
 }

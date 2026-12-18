@@ -48,6 +48,14 @@ class PaxList
                 );
             }
 
+            $identityDocs = null;
+
+            if (!empty($requestPax->identityDocs)) {
+                $identityDocs = array_map(static function (TravelRequest\IdentityDoc $doc) {
+                    return new IdentityDoc($doc);
+                }, $requestPax->identityDocs);
+            }
+
             return new Pax(
                 $requestPax->paxId,
                 $requestPax->ptc,
@@ -55,7 +63,8 @@ class PaxList
                 $requestPax->genderCode,
                 $individual,
                 $contactInfo,
-                $requestPax->paxRefId
+                $requestPax->paxRefId,
+                $identityDocs
             );
         }, $requestPaxList->pax);
     }

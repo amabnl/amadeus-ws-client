@@ -46,6 +46,11 @@ class Pax
     public $PaxRefID;
 
     /**
+     * @var IdentityDoc[]|null
+     */
+    public $IdentityDoc;
+
+    /**
      * @param string $paxId
      * @param string $ptc
      * @param string $birthdate
@@ -53,9 +58,18 @@ class Pax
      * @param Individual|null $individual
      * @param ContactInfo|null $contactInfo
      * @param string|null $paxRefID
+     * @param IdentityDoc[]|null $identityDocs
      */
-    public function __construct($paxId, $ptc, $birthdate, $genderCode, $individual, $contactInfo, $paxRefID = null)
-    {
+    public function __construct(
+        $paxId,
+        $ptc,
+        $birthdate,
+        $genderCode,
+        $individual,
+        $contactInfo,
+        $paxRefID = null,
+        $identityDocs = null
+    ) {
         $this->PaxID = $paxId;
         $this->PTC = $ptc;
         $this->Birthdate = $birthdate;
@@ -63,5 +77,9 @@ class Pax
         $this->Individual = $individual;
         $this->ContactInfo = $contactInfo;
         $this->PaxRefID = $paxRefID;
+
+        if (!empty($identityDocs)) {
+            $this->IdentityDoc = $identityDocs;
+        }
     }
 }
