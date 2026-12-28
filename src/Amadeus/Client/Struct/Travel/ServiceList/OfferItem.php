@@ -16,24 +16,28 @@ class OfferItem
     public $OfferItemID;
 
     /**
-     * @var string
+     * @var string|null
      */
     public $OwnerCode;
 
     /**
-     * @var Service
+     * @var Service[]
      */
-    public $Service;
+    public $Service = [];
 
     /**
      * @param string $offerItemId
-     * @param string $ownerCode
-     * @param Service $service
+     * @param string|null $ownerCode
+     * @param Service|Service[]|null $service
      */
-    public function __construct($offerItemId, $ownerCode, Service $service)
+    public function __construct($offerItemId, $ownerCode = null, $service = null)
     {
         $this->OfferItemID = $offerItemId;
-        $this->OwnerCode = $ownerCode;
-        $this->Service = $service;
+        if ($ownerCode !== null) {
+            $this->OwnerCode = $ownerCode;
+        }
+        if ($service !== null) {
+            $this->Service = is_array($service) ? $service : [$service];
+        }
     }
 }

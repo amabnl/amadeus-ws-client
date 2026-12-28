@@ -351,6 +351,47 @@ After pricing
 
     $response = $client->travelServiceList($opt);
 
+Several offer items and services, with passenger details (optional ``paxs``, sent as ``Request/Paxs``).
+``offerItems`` accepts ``ServiceList\OfferItem`` objects, arrays or plain offer item IDs, and ``serviceId`` is optional:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel;
+    use Amadeus\Client\RequestOptions\TravelServiceListOptions;
+
+    $opt = new TravelServiceListOptions([
+        'ownerCode' => 'AA',
+        'offerId' => '1A_TPID_CiESG1NQMUYtMTQxOAI=',
+        'shoppingResponseId' => 'SP1F-14193187327050054900',
+        'offerItems' => [
+            new Travel\ServiceList\OfferItem([
+                'offerItemId' => '1A_TPID_CAESH-VNQMUYS0x',
+                'ownerCode' => 'AA',
+                'serviceIds' => ['SRV1', 'SRV2'],
+            ]),
+            [
+                'offerItemId' => '1A_TPID_CAESH-VNQMUYS0y',
+                'serviceId' => 'SRV3',
+            ],
+        ],
+        'paxs' => [
+            new Travel\ServiceList\Pax([
+                'paxId' => 'PAX1',
+                'ptc' => 'ADT',
+                'givenName' => 'John',
+                'surname' => 'Doe',
+                'loyaltyProgramAccounts' => [
+                    new Travel\ServiceList\LoyaltyProgramAccount([
+                        'programCode' => 'AA',
+                        'accountNumber' => '123456789',
+                    ]),
+                ],
+            ]),
+        ],
+    ]);
+
+    $response = $client->travelServiceList($opt);
+
 After booking
 
 .. code-block:: php

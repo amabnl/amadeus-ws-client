@@ -22,6 +22,7 @@
 
 namespace Test\Amadeus\Client\Struct\Travel;
 
+use Amadeus\Client\RequestOptions\Travel\ServiceList\OfferItem as RequestOfferItem;
 use Amadeus\Client\RequestOptions\TravelServiceListOptions;
 use Amadeus\Client\Struct\Travel\ServiceList;
 use Test\Amadeus\BaseTestCase;
@@ -62,9 +63,67 @@ class ServiceListTest extends BaseTestCase
         $this->assertEquals('SP1F-14193187327050054900', $message->Request->ShoppingResponse->ShoppingResponseID);
         $this->assertEquals('AA', $message->Request->CoreRequest->Offer->OwnerCode);
         $this->assertEquals('1A_TPID_CiESG1NQMUYtMTQxOAI=', $message->Request->CoreRequest->Offer->OfferID);
-        $this->assertEquals('AA', $message->Request->CoreRequest->Offer->OfferItem->OwnerCode);
-        $this->assertEquals('1A_TPID_CAESH-VNQMUYS0x', $message->Request->CoreRequest->Offer->OfferItem->OfferItemID);
-        $this->assertEquals(1, $message->Request->CoreRequest->Offer->OfferItem->Service->ServiceID);
+        $this->assertCount(1, $message->Request->CoreRequest->Offer->OfferItem);
+        $this->assertEquals('AA', $message->Request->CoreRequest->Offer->OfferItem[0]->OwnerCode);
+        $this->assertEquals('1A_TPID_CAESH-VNQMUYS0x', $message->Request->CoreRequest->Offer->OfferItem[0]->OfferItemID);
+        $this->assertCount(1, $message->Request->CoreRequest->Offer->OfferItem[0]->Service);
+        $this->assertEquals(1, $message->Request->CoreRequest->Offer->OfferItem[0]->Service[0]->ServiceID);
+    }
+
+    public function testCanMakeServiceListStructBasedOnRepeatableOfferItems(): void
+    {
+        $opt = new TravelServiceListOptions([
+            'offerId' => 'XAmadeus11',
+            'ownerCode' => '6X',
+            'offerItems' => [
+                [
+                    'offerItemId' => 'XAmadeus11-1',
+                    'serviceId' => 'SRV1',
+                ],
+                [
+                    'offerItemId' => 'XAmadeus11-2',
+                    'serviceId' => 'SRV2',
+                ],
+            ],
+        ]);
+
+        $message = new ServiceList($opt);
+
+        $this->assertEquals('XAmadeus11', $message->Request->CoreRequest->Offer->OfferID);
+        $this->assertEquals('6X', $message->Request->CoreRequest->Offer->OwnerCode);
+        $this->assertCount(2, $message->Request->CoreRequest->Offer->OfferItem);
+
+        $this->assertEquals('XAmadeus11-1', $message->Request->CoreRequest->Offer->OfferItem[0]->OfferItemID);
+        $this->assertCount(1, $message->Request->CoreRequest->Offer->OfferItem[0]->Service);
+        $this->assertEquals('SRV1', $message->Request->CoreRequest->Offer->OfferItem[0]->Service[0]->ServiceID);
+
+        $this->assertEquals('XAmadeus11-2', $message->Request->CoreRequest->Offer->OfferItem[1]->OfferItemID);
+        $this->assertCount(1, $message->Request->CoreRequest->Offer->OfferItem[1]->Service);
+        $this->assertEquals('SRV2', $message->Request->CoreRequest->Offer->OfferItem[1]->Service[0]->ServiceID);
+    }
+
+    public function testCanMakeServiceListStructWithOptionsObjects(): void
+    {
+        $opt = new TravelServiceListOptions([
+            'offerId' => 'XAmadeus11',
+            'ownerCode' => '6X',
+            'offerItems' => [
+                new RequestOfferItem([
+                    'offerItemId' => 'XAmadeus11-1',
+                    'ownerCode' => '6X',
+                    'serviceIds' => ['SRV1', 'SRV2'],
+                ]),
+            ],
+        ]);
+
+        $message = new ServiceList($opt);
+
+        $this->assertCount(1, $message->Request->CoreRequest->Offer->OfferItem);
+        $this->assertEquals('XAmadeus11-1', $message->Request->CoreRequest->Offer->OfferItem[0]->OfferItemID);
+        $this->assertEquals('6X', $message->Request->CoreRequest->Offer->OfferItem[0]->OwnerCode);
+        $this->assertCount(2, $message->Request->CoreRequest->Offer->OfferItem[0]->Service);
+        $this->assertEquals('SRV1', $message->Request->CoreRequest->Offer->OfferItem[0]->Service[0]->ServiceID);
+        $this->assertEquals('SRV2', $message->Request->CoreRequest->Offer->OfferItem[0]->Service[1]->ServiceID);
     }
 
     public function testInvalidArgumentExceptionThrownWhenWrongArgumentsCombinationPassed(): void

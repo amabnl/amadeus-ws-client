@@ -11,12 +11,12 @@ namespace Amadeus\Client\Struct\Travel\ServiceList;
 class Service
 {
     /**
-     * @var int
+     * @var string|int
      */
     public $ServiceID;
 
     /**
-     * @param int $serviceId
+     * @param string|int $serviceId
      */
     public function __construct($serviceId)
     {

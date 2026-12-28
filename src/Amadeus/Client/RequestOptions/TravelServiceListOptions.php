@@ -2,6 +2,9 @@
 
 namespace Amadeus\Client\RequestOptions;
 
+use Amadeus\Client\RequestOptions\Travel\ServiceList\OfferItem;
+use Amadeus\Client\RequestOptions\Travel\ServiceList\Pax;
+
 /**
  * Travel_ServiceList Request Options
  *
@@ -31,9 +34,30 @@ class TravelServiceListOptions extends AbstractTravelOptions
     public $offerItemId;
 
     /**
-     * @var int
+     * @var int|string
      */
     public $serviceId;
 
+    /**
+     * Repeatable offer items (Request/CoreRequest/Offer/OfferItem).
+     *
+     * @var OfferItem[]|array|null
+     */
+    public $offerItems;
+
+    /**
+     * Repeatable offer items (Request/CoreRequest/Offer/OfferItem).
+     *
+     * @var OfferItem[]|OfferItem|array|string|null
+     */
+    public $offerItem;
+
     public string $shoppingResponseId = '';
+
+    /**
+     * Passenger information (Request/Paxs/Pax) - optional.
+     *
+     * @var Pax[]|null
+     */
+    public $paxs;
 }
