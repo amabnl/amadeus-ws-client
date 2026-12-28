@@ -480,6 +480,57 @@ Use ``PaymentInfo::TYPE_CASH`` or ``PaymentInfo::TYPE_CREDIT_CARD``. For a card,
 
     $response = $client->travelOrderChange($orderChangeOptions);
 
+Several A-La-Carte offers at once
+=================================
+
+``offer`` also accepts a list of offers, e.g. a seat offer from Travel_SeatAvailability and a
+service offer from Travel_ServiceList. ``paxRefId`` accepts one or several passenger references:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel;
+    use Amadeus\Client\RequestOptions\TravelOrderChangeOptions;
+
+    $orderChangeOptions = new TravelOrderChangeOptions([
+        'orderId' => 'AA12345',
+        'ownerCode' => 'AA',
+        'updateOrderItem' => new Travel\OrderChange\UpdateOrderItem([
+            'offer' => [
+                new Travel\SelectedOffer([ // seat offer from Travel_SeatAvailability
+                    'offerRefID' => 'SEAT-OFFER-1',
+                    'ownerCode' => 'AA',
+                    'shoppingResponseRefID' => 'SEAT-SHOP-1',
+                    'selectedOfferItems' => [
+                        new Travel\SelectedOfferItem([
+                            'offerItemRefId' => 'SEAT-ITEM-1',
+                            'paxRefId' => 'T1',
+                            'selectedSeat' => new Travel\SelectedSeat([
+                                'column' => 'A',
+                                'rowNumber' => 12,
+                            ]),
+                        ]),
+                    ],
+                ]),
+                new Travel\SelectedOffer([ // service offer from Travel_ServiceList
+                    'offerRefID' => 'SRV-OFFER-1',
+                    'ownerCode' => 'AA',
+                    'shoppingResponseRefID' => 'SRV-SHOP-1',
+                    'selectedOfferItems' => [
+                        new Travel\SelectedOfferItem([
+                            'offerItemRefId' => 'SRV-ITEM-1',
+                            'paxRefId' => ['T1', 'T2'],
+                            'selectedAlaCarteOfferItem' => new Travel\SelectedAlaCarteOfferItem([
+                                'quantity' => 1,
+                            ]),
+                        ]),
+                    ],
+                ]),
+            ],
+        ]),
+    ]);
+
+    $response = $client->travelOrderChange($orderChangeOptions);
+
 
 ------------------
 Travel_OrderReshop

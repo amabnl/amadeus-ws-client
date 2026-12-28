@@ -4,6 +4,7 @@ namespace Amadeus\Client\Struct\Travel\OrderChange;
 
 use Amadeus\Client\RequestOptions;
 use Amadeus\Client\Struct\Travel\DataList;
+use Amadeus\Client\Struct\Travel\OfferPrice\SelectedAlaCarteOfferItem;
 use Amadeus\Client\Struct\Travel\Order;
 use Amadeus\Client\Struct\Travel\PaxList;
 
@@ -38,14 +39,14 @@ class Request
     /**
      * @param RequestOptions\Travel\OrderChange\AcceptChange|null $acceptChange
      * @param RequestOptions\Travel\OrderChange\UpdateOrderItem|null $updateOrderItem
-     * @param RequestOptions\Travel\DataList[] $dataLists
+     * @param RequestOptions\Travel\DataList[]|null $dataLists
      * @param Order $order
      * @param RequestOptions\Travel\OrderChange\PaymentInfo|null $paymentInfo
      */
     public function __construct(
         $acceptChange,
         $updateOrderItem,
-        array $dataLists,
+        $dataLists,
         Order $order,
         $paymentInfo = null,
     ) {
@@ -56,39 +57,56 @@ class Request
         }
 
         if ($updateOrderItem) {
-            $selectedOfferItems = array_map(
-                static function (RequestOptions\Travel\SelectedOfferItem $item) {
-                    $selectedOfferItem = new SelectedOfferItem(
-                        $item->offerItemRefId,
-                        $item->paxRefId[0]
+            $offers = is_array($updateOrderItem->offer) ? $updateOrderItem->offer : [$updateOrderItem->offer];
+
+            $selectedOffers = array_map(
+                static function (RequestOptions\Travel\SelectedOffer $offer) {
+                    $selectedOfferItems = array_map(
+                        static function (RequestOptions\Travel\SelectedOfferItem $item) {
+                            $selectedOfferItem = new SelectedOfferItem(
+                                $item->offerItemRefId,
+                                is_array($item->paxRefId) ? array_values($item->paxRefId) : [$item->paxRefId],
+                            );
+
+                            $alaCarte = $item->selectedAlaCarteOfferItem;
+                            if (is_array($alaCarte)) {
+                                $alaCarte = reset($alaCarte) ?: null;
+                            }
+                            if ($alaCarte) {
+                                $selectedOfferItem->setSelectedAlaCarteOfferItem(
+                                    new SelectedAlaCarteOfferItem($alaCarte->quantity),
+                                );
+                            }
+
+                            if ($selectedSeat = $item->selectedSeat) {
+                                $selectedOfferItem->setSelectedSeat(
+                                    new SelectedSeat($selectedSeat->rowNumber, $selectedSeat->column),
+                                );
+                            }
+
+                            return $selectedOfferItem;
+                        },
+                        $offer->selectedOfferItems,
                     );
 
-                    if ($selectedSeat = $item->selectedSeat) {
-                        $selectedOfferItem->setSelectedSeat(
-                            new SelectedSeat($selectedSeat->rowNumber, $selectedSeat->column)
-                        );
-                    }
-
-                    return $selectedOfferItem;
+                    return new SelectedOffer(
+                        $offer->offerRefID,
+                        $offer->ownerCode,
+                        $offer->shoppingResponseRefID,
+                        $selectedOfferItems,
+                    );
                 },
-                $updateOrderItem->offer->selectedOfferItems
+                $offers,
             );
 
             $this->ChangeOrder->setUpdateOrderItem(
                 new UpdateOrderItem(
-                    new AcceptOffer(
-                        new SelectedOffer(
-                            $updateOrderItem->offer->offerRefID,
-                            $updateOrderItem->offer->ownerCode,
-                            $updateOrderItem->offer->shoppingResponseRefID,
-                            $selectedOfferItems
-                        )
-                    )
-                )
+                    new AcceptOffer($selectedOffers),
+                ),
             );
         }
 
-        $this->loadDataLists($dataLists);
+        $this->loadDataLists($dataLists ?? []);
         $this->Order = $order;
 
         if ($paymentInfo) {

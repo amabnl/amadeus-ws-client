@@ -8,7 +8,7 @@ use Amadeus\Client\RequestOptions\Travel\SelectedOffer;
 class UpdateOrderItem extends LoadParamsFromArray
 {
     /**
-     * @var SelectedOffer
+     * @var SelectedOffer|SelectedOffer[]
      */
     public $offer;
 }
