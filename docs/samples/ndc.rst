@@ -45,6 +45,33 @@ Travel_OfferPrice
 
     $response = $client->travelOfferPrice($opt);
 
+Shopping criteria
+=================
+
+Optional ``shoppingCriteria`` (sent as ``Request/ShoppingCriteria``). Each part is optional:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    'shoppingCriteria' => new RequestOptions\ShoppingCriteria([
+        'farePreferences' => new RequestOptions\FarePreferences([
+            'preferencesContext' => 'Upsell',
+        ]),
+        'marginCriteria' => new RequestOptions\MarginCriteria([
+            'csxId' => 'CSX1',
+            'modelId' => 'MODEL1',
+        ]),
+        'paymentCardCriteria' => new RequestOptions\PaymentCardCriteria([
+            'cardTypeCode' => 'VI',
+            'issuerIdentificationNumber' => '411111',
+        ]),
+        'existingOrderCriteria' => new RequestOptions\ExistingOrderCriteria([
+            'paxRefId' => 'T1',
+            'orderId' => 'AA12345',
+        ]),
+    ]),
+
 ------------------
 Travel_OrderCreate
 ------------------
