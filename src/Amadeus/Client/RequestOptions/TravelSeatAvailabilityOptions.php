@@ -2,6 +2,8 @@
 
 namespace Amadeus\Client\RequestOptions;
 
+use Amadeus\Client\RequestOptions\Travel\SeatAvailability\Pax;
+
 /**
  * Travel_SeatAvailability Request Options
  *
@@ -29,4 +31,11 @@ class TravelSeatAvailabilityOptions extends AbstractTravelOptions
      * @var string
      */
     public $shoppingResponseId;
+
+    /**
+     * Passenger information (Request/Paxs/Pax) - optional.
+     *
+     * @var Pax[]|null
+     */
+    public $paxs;
 }

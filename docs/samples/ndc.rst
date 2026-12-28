@@ -269,6 +269,41 @@ After booking
 
     $response = $client->travelSeatAvailability($opt);
 
+With passenger details (optional ``paxs``, sent as ``Request/Paxs``):
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel;
+    use Amadeus\Client\RequestOptions\TravelSeatAvailabilityOptions;
+
+    $opt = new TravelSeatAvailabilityOptions([
+        'orderId' => 'AA12345',
+        'ownerCode' => 'AA',
+        'paxs' => [
+            new Travel\SeatAvailability\Pax([
+                'paxId' => 'PAX1',
+                'ptc' => 'ADT',
+                'birthdate' => new \DateTime('1990-01-01'),
+                'titleName' => 'MR',
+                'givenName' => 'John',
+                'surname' => 'Doe',
+                'genderCode' => 'M',
+                'phoneNumber' => '5552225555',
+                'phoneLabel' => 'Mobile',
+                'email' => 'john.doe@example.com',
+                'identityDocs' => [
+                    new Travel\IdentityDoc([
+                        'identityDocID' => 'P1234567',
+                        'identityDocTypeCode' => 'PT',
+                        'expiryDate' => '2030-04-30',
+                    ]),
+                ],
+            ]),
+        ],
+    ]);
+
+    $response = $client->travelSeatAvailability($opt);
+
 ------------------
 Travel_ServiceList
 ------------------
