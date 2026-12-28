@@ -362,6 +362,62 @@ Here need to use offer item data from Travel_SeatAvailability response:
 
     $response = $client->travelOrderChange($orderChangeOptions);
 
+Pay for the added items
+=======================
+
+When the order is already paid or ticketed, the added items can be paid in the same request with ``paymentInfo``.
+Use ``PaymentInfo::TYPE_CASH`` or ``PaymentInfo::TYPE_CREDIT_CARD``. For a card, ``seriesCode``,
+``paymentTrxChannelCode``, payer details and ``cardHolderAddress`` are optional:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel;
+    use Amadeus\Client\RequestOptions\TravelOrderChangeOptions;
+
+    $orderChangeOptions = new TravelOrderChangeOptions([
+        'orderId' => 'AA12345',
+        'ownerCode' => 'AA',
+        'updateOrderItem' => new Travel\OrderChange\UpdateOrderItem([
+            'offer' => new Travel\SelectedOffer([
+                // ... offer to add, see "Seat Request" above
+            ]),
+        ]),
+        'dataLists' => [
+            new Travel\DataList([
+                'paxList' => new Travel\PaxList([
+                    'pax' => [
+                        new Travel\Pax([
+                            'paxId' => 'T1',
+                            'ptc' => 'ADT',
+                        ]),
+                    ],
+                ]),
+            ]),
+        ],
+        'paymentInfo' => new Travel\OrderChange\PaymentInfo([
+            'type' => Travel\OrderChange\PaymentInfo::TYPE_CREDIT_CARD,
+            'amount' => 60.00,
+            'currencyCode' => 'USD',
+            'cardVendorCode' => 'VI',
+            'cardNumber' => '4111111111111111',
+            'seriesCode' => '123',
+            'cardHolderName' => 'JOHN DOE',
+            'expirationDate' => '1229',
+            'paymentTrxChannelCode' => 'MO',
+            'payerFirstName' => 'John',
+            'payerLastName' => 'Doe',
+            'payerEmail' => 'john.doe@example.com',
+            'cardHolderAddress' => [
+                'street' => '1 Main Street',
+                'postalCode' => '10001',
+                'city' => 'New York',
+                'countryCode' => 'US',
+            ],
+        ]),
+    ]);
+
+    $response = $client->travelOrderChange($orderChangeOptions);
+
 
 ------------------
 Travel_OrderReshop
