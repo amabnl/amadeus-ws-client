@@ -13,13 +13,20 @@ class Phone
     /**
      * @var string
      */
+    public $LabelText;
+
+    /**
+     * @var string
+     */
     public $PhoneNumber;
 
     /**
      * @param string $phoneNumber
+     * @param string $labelText
      */
-    public function __construct($phoneNumber)
+    public function __construct($phoneNumber, $labelText = 'Home')
     {
+        $this->LabelText = $labelText;
         $this->PhoneNumber = $phoneNumber;
     }
 }

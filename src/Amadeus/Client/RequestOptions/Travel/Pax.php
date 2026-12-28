@@ -42,9 +42,23 @@ class Pax extends LoadParamsFromArray
     public $phoneNumber;
 
     /**
+     * Phone label (e.g. Home, Work, Mobile). Defaults to Home.
+     *
+     * @var string|null
+     */
+    public $phoneLabel;
+
+    /**
      * @var string
      */
     public $email;
+
+    /**
+     * Email address label (e.g. HOME, WORK). Defaults to HOME.
+     *
+     * @var string|null
+     */
+    public $emailLabel;
 
     /**
      * @var bool
