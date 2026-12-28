@@ -95,6 +95,40 @@ Very similar to Travel_OfferPrice but with small differences:
 
     $response = $client->travelOrderCreate($opt);
 
+Passenger identity documents
+============================
+
+Identity documents (passport, ID card, ...) can be added to each passenger with ``identityDocs``.
+``identityDocID`` and ``identityDocTypeCode`` are mandatory, all other fields are optional.
+Dates accept a ``\DateTime`` or a ``Y-m-d`` string:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    new RequestOptions\Pax([
+        'paxId' => 'T1',
+        'ptc' => 'ADT',
+        'dob' => new \DateTime('1990-01-01'),
+        'genderCode' => 'M',
+        'firstName' => 'John',
+        'lastName' => 'Doe',
+        'identityDocs' => [
+            new RequestOptions\IdentityDoc([
+                'identityDocID' => 'P1234567',
+                'identityDocTypeCode' => 'PT',
+                'issuingCountryCode' => 'SA',
+                'citizenshipCountryCode' => 'SA',
+                'givenName' => 'John',
+                'surname' => 'Doe',
+                'issueDate' => new \DateTime('2020-05-01'),
+                'expiryDate' => '2030-04-30',
+                'birthdate' => new \DateTime('1990-01-01'),
+                'genderCode' => 'M',
+            ]),
+        ],
+    ]);
+
 
 --------------------
 Travel_OrderRetrieve
