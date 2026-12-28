@@ -4,6 +4,7 @@ namespace Amadeus\Client\RequestOptions;
 
 use Amadeus\Client\RequestOptions\Travel\DataList;
 use Amadeus\Client\RequestOptions\Travel\OrderChange\AcceptChange;
+use Amadeus\Client\RequestOptions\Travel\OrderChange\PaymentInfo;
 use Amadeus\Client\RequestOptions\Travel\OrderChange\UpdateOrderItem;
 
 /**
@@ -38,4 +39,11 @@ class TravelOrderChangeOptions extends AbstractTravelOptions
      * @var string
      */
     public $ownerCode;
+
+    /**
+     * Payment of the added items (post payment / post issuance order change).
+     *
+     * @var PaymentInfo|null
+     */
+    public $paymentInfo = null;
 }
