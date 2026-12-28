@@ -45,6 +45,33 @@ Travel_OfferPrice
 
     $response = $client->travelOfferPrice($opt);
 
+Shopping criteria
+=================
+
+Optional ``shoppingCriteria`` (sent as ``Request/ShoppingCriteria``). Each part is optional:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    'shoppingCriteria' => new RequestOptions\ShoppingCriteria([
+        'farePreferences' => new RequestOptions\FarePreferences([
+            'preferencesContext' => 'Upsell',
+        ]),
+        'marginCriteria' => new RequestOptions\MarginCriteria([
+            'csxId' => 'CSX1',
+            'modelId' => 'MODEL1',
+        ]),
+        'paymentCardCriteria' => new RequestOptions\PaymentCardCriteria([
+            'cardTypeCode' => 'VI',
+            'issuerIdentificationNumber' => '411111',
+        ]),
+        'existingOrderCriteria' => new RequestOptions\ExistingOrderCriteria([
+            'paxRefId' => 'T1',
+            'orderId' => 'AA12345',
+        ]),
+    ]),
+
 ------------------
 Travel_OrderCreate
 ------------------
@@ -94,6 +121,40 @@ Very similar to Travel_OfferPrice but with small differences:
     ]);
 
     $response = $client->travelOrderCreate($opt);
+
+Passenger identity documents
+============================
+
+Identity documents (passport, ID card, ...) can be added to each passenger with ``identityDocs``.
+``identityDocID`` and ``identityDocTypeCode`` are mandatory, all other fields are optional.
+Dates accept a ``\DateTime`` or a ``Y-m-d`` string:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    new RequestOptions\Pax([
+        'paxId' => 'T1',
+        'ptc' => 'ADT',
+        'dob' => new \DateTime('1990-01-01'),
+        'genderCode' => 'M',
+        'firstName' => 'John',
+        'lastName' => 'Doe',
+        'identityDocs' => [
+            new RequestOptions\IdentityDoc([
+                'identityDocID' => 'P1234567',
+                'identityDocTypeCode' => 'PT',
+                'issuingCountryCode' => 'SA',
+                'citizenshipCountryCode' => 'SA',
+                'givenName' => 'John',
+                'surname' => 'Doe',
+                'issueDate' => new \DateTime('2020-05-01'),
+                'expiryDate' => '2030-04-30',
+                'birthdate' => new \DateTime('1990-01-01'),
+                'genderCode' => 'M',
+            ]),
+        ],
+    ]);
 
 
 --------------------
@@ -235,6 +296,41 @@ After booking
 
     $response = $client->travelSeatAvailability($opt);
 
+With passenger details (optional ``paxs``, sent as ``Request/Paxs``):
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel;
+    use Amadeus\Client\RequestOptions\TravelSeatAvailabilityOptions;
+
+    $opt = new TravelSeatAvailabilityOptions([
+        'orderId' => 'AA12345',
+        'ownerCode' => 'AA',
+        'paxs' => [
+            new Travel\SeatAvailability\Pax([
+                'paxId' => 'PAX1',
+                'ptc' => 'ADT',
+                'birthdate' => new \DateTime('1990-01-01'),
+                'titleName' => 'MR',
+                'givenName' => 'John',
+                'surname' => 'Doe',
+                'genderCode' => 'M',
+                'phoneNumber' => '5552225555',
+                'phoneLabel' => 'Mobile',
+                'email' => 'john.doe@example.com',
+                'identityDocs' => [
+                    new Travel\IdentityDoc([
+                        'identityDocID' => 'P1234567',
+                        'identityDocTypeCode' => 'PT',
+                        'expiryDate' => '2030-04-30',
+                    ]),
+                ],
+            ]),
+        ],
+    ]);
+
+    $response = $client->travelSeatAvailability($opt);
+
 ------------------
 Travel_ServiceList
 ------------------
@@ -324,6 +420,62 @@ Here need to use offer item data from Travel_SeatAvailability response:
         ],
         'ownerCode' => 'AA12345',
         'offerItemId' => 'AA',
+    ]);
+
+    $response = $client->travelOrderChange($orderChangeOptions);
+
+Pay for the added items
+=======================
+
+When the order is already paid or ticketed, the added items can be paid in the same request with ``paymentInfo``.
+Use ``PaymentInfo::TYPE_CASH`` or ``PaymentInfo::TYPE_CREDIT_CARD``. For a card, ``seriesCode``,
+``paymentTrxChannelCode``, payer details and ``cardHolderAddress`` are optional:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel;
+    use Amadeus\Client\RequestOptions\TravelOrderChangeOptions;
+
+    $orderChangeOptions = new TravelOrderChangeOptions([
+        'orderId' => 'AA12345',
+        'ownerCode' => 'AA',
+        'updateOrderItem' => new Travel\OrderChange\UpdateOrderItem([
+            'offer' => new Travel\SelectedOffer([
+                // ... offer to add, see "Seat Request" above
+            ]),
+        ]),
+        'dataLists' => [
+            new Travel\DataList([
+                'paxList' => new Travel\PaxList([
+                    'pax' => [
+                        new Travel\Pax([
+                            'paxId' => 'T1',
+                            'ptc' => 'ADT',
+                        ]),
+                    ],
+                ]),
+            ]),
+        ],
+        'paymentInfo' => new Travel\OrderChange\PaymentInfo([
+            'type' => Travel\OrderChange\PaymentInfo::TYPE_CREDIT_CARD,
+            'amount' => 60.00,
+            'currencyCode' => 'USD',
+            'cardVendorCode' => 'VI',
+            'cardNumber' => '4111111111111111',
+            'seriesCode' => '123',
+            'cardHolderName' => 'JOHN DOE',
+            'expirationDate' => '1229',
+            'paymentTrxChannelCode' => 'MO',
+            'payerFirstName' => 'John',
+            'payerLastName' => 'Doe',
+            'payerEmail' => 'john.doe@example.com',
+            'cardHolderAddress' => [
+                'street' => '1 Main Street',
+                'postalCode' => '10001',
+                'city' => 'New York',
+                'countryCode' => 'US',
+            ],
+        ]),
     ]);
 
     $response = $client->travelOrderChange($orderChangeOptions);
