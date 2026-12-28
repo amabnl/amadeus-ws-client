@@ -92,7 +92,7 @@ class OfferPriceTest extends BaseTestCase
         $this->assertEquals('ItemRef1', $pricedOffer->SelectedOffer->SelectedOfferItem[0]->OfferItemRefID);
         $this->assertEquals(['T1'], $pricedOffer->SelectedOffer->SelectedOfferItem[0]->PaxRefID);
 
-        $this->assertEquals(1, $pricedOffer->SelectedOffer->SelectedOfferItem[0]->SelectedAlaCarteOfferItem->Qty);
+        $this->assertEquals(1, $pricedOffer->SelectedOffer->SelectedOfferItem[0]->SelectedALaCarteOfferItem->Qty);
         $this->assertEquals('A', $pricedOffer->SelectedOffer->SelectedOfferItem[0]->SelectedSeat->ColumnID);
         $this->assertEquals(12, $pricedOffer->SelectedOffer->SelectedOfferItem[0]->SelectedSeat->SeatRowNumber);
     }

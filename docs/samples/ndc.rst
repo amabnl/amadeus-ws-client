@@ -156,6 +156,41 @@ Dates accept a ``\DateTime`` or a ``Y-m-d`` string:
         ],
     ]);
 
+Order a seat or an A-La-Carte service
+=====================================
+
+A seat (``selectedSeat``) or an A-La-Carte item (``selectedAlaCarteOfferItem``) can be added to a selected offer item,
+using the offer item data from the Travel_SeatAvailability or Travel_ServiceList response:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    'pricedOffer' => new RequestOptions\PricedOffer([
+        'selectedOffer' => new RequestOptions\SelectedOffer([
+            'offerRefID' => 'OfferRef1',
+            'ownerCode' => 'AA',
+            'shoppingResponseRefID' => 'ShopRef1',
+            'selectedOfferItems' => [
+                new RequestOptions\SelectedOfferItem([
+                    'offerItemRefId' => 'SeatItemRef1',
+                    'paxRefId' => ['T1'],
+                    'selectedSeat' => new RequestOptions\SelectedSeat([
+                        'column' => 'A',
+                        'rowNumber' => 12,
+                    ]),
+                ]),
+                new RequestOptions\SelectedOfferItem([
+                    'offerItemRefId' => 'ServiceItemRef1',
+                    'paxRefId' => ['T1'],
+                    'selectedAlaCarteOfferItem' => new RequestOptions\SelectedAlaCarteOfferItem([
+                        'quantity' => 1,
+                    ]),
+                ]),
+            ],
+        ]),
+    ]),
+
 
 --------------------
 Travel_OrderRetrieve

@@ -2,6 +2,9 @@
 
 namespace Amadeus\Client\Struct\Travel\OrderCreate;
 
+use Amadeus\Client\Struct\Travel\OfferPrice\SelectedAlaCarteOfferItem;
+use Amadeus\Client\Struct\Travel\OfferPrice\SelectedSeat;
+
 /**
  * SelectedOfferItem
  *
@@ -21,6 +24,16 @@ class SelectedOfferItem
     public $PaxRefID;
 
     /**
+     * @var SelectedAlaCarteOfferItem|null
+     */
+    public $SelectedALaCarteOfferItem = null;
+
+    /**
+     * @var SelectedSeat|null
+     */
+    public $SelectedSeat = null;
+
+    /**
      * @param string $offerItemID
      * @param string[] $paxRefID
      */
@@ -28,5 +41,15 @@ class SelectedOfferItem
     {
         $this->OfferItemID = $offerItemID;
         $this->PaxRefID = $paxRefID;
+    }
+
+    public function setSelectedAlaCarteOfferItem(SelectedAlaCarteOfferItem $selectedAlaCarteOfferItem)
+    {
+        $this->SelectedALaCarteOfferItem = $selectedAlaCarteOfferItem;
+    }
+
+    public function setSelectedSeat(SelectedSeat $selectedSeat)
+    {
+        $this->SelectedSeat = $selectedSeat;
     }
 }
