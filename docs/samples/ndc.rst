@@ -156,6 +156,23 @@ Dates accept a ``\DateTime`` or a ``Y-m-d`` string:
         ],
     ]);
 
+Passenger name title
+====================
+
+The optional ``title`` is sent as ``Individual/TitleName``:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    new RequestOptions\Pax([
+        'paxId' => 'T1',
+        'ptc' => 'ADT',
+        'title' => 'MR',
+        'firstName' => 'John',
+        'lastName' => 'Doe',
+    ]);
+
 
 --------------------
 Travel_OrderRetrieve

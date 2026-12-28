@@ -11,6 +11,11 @@ namespace Amadeus\Client\Struct\Travel;
 class Individual
 {
     /**
+     * @var string|null
+     */
+    public $TitleName;
+
+    /**
      * @var string
      */
     public $GivenName;
@@ -29,9 +34,14 @@ class Individual
      * @param string $givenName
      * @param string $surname
      * @param string $genderCode
+     * @param string|null $titleName
      */
-    public function __construct($givenName, $surname, $genderCode)
+    public function __construct($givenName, $surname, $genderCode, $titleName = null)
     {
+        if ($titleName !== null && $titleName !== '') {
+            $this->TitleName = $titleName;
+        }
+
         $this->GivenName = $givenName;
         $this->Surname = $surname;
         $this->GenderCode = $genderCode;
