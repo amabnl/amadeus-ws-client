@@ -11,15 +11,29 @@ namespace Amadeus\Client\Struct\Travel;
 class PricedOffer
 {
     /**
-     * @var AbstractSelectedOffer
+     * @var AbstractSelectedOffer|AbstractSelectedOffer[]
      */
     public $SelectedOffer;
 
     /**
-     * @param AbstractSelectedOffer $selectedOffer
+     * @param AbstractSelectedOffer|AbstractSelectedOffer[] $selectedOffer
      */
-    public function __construct(AbstractSelectedOffer $selectedOffer)
+    public function __construct($selectedOffer)
     {
-        $this->SelectedOffer = $selectedOffer;
+        $offers = is_array($selectedOffer) ? $selectedOffer : [$selectedOffer];
+
+        if (empty($offers)) {
+            throw new \InvalidArgumentException('PricedOffer requires at least one SelectedOffer');
+        }
+
+        foreach ($offers as $offer) {
+            if (!$offer instanceof AbstractSelectedOffer) {
+                throw new \InvalidArgumentException(
+                    'PricedOffer expects AbstractSelectedOffer or an array of AbstractSelectedOffer',
+                );
+            }
+        }
+
+        $this->SelectedOffer = is_array($selectedOffer) ? array_values($selectedOffer) : $selectedOffer;
     }
 }

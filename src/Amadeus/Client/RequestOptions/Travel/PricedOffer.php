@@ -7,7 +7,7 @@ use Amadeus\Client\LoadParamsFromArray;
 class PricedOffer extends LoadParamsFromArray
 {
     /**
-     * @var SelectedOffer
+     * @var SelectedOffer|SelectedOffer[]
      */
     public $selectedOffer;
 }

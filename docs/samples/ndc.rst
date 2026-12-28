@@ -72,6 +72,43 @@ Optional ``shoppingCriteria`` (sent as ``Request/ShoppingCriteria``). Each part 
         ]),
     ]),
 
+Several offers in one request
+=============================
+
+``selectedOffer`` also accepts a list of offers, each one possibly from a different shopping response.
+This works the same way for Travel_OrderCreate:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    'pricedOffer' => new RequestOptions\PricedOffer([
+        'selectedOffer' => [
+            new RequestOptions\SelectedOffer([
+                'offerRefID' => 'OfferRef1',
+                'ownerCode' => 'AA',
+                'shoppingResponseRefID' => 'ShopRef1',
+                'selectedOfferItems' => [
+                    new RequestOptions\SelectedOfferItem([
+                        'offerItemRefId' => 'ItemRef1',
+                        'paxRefId' => ['T1'],
+                    ]),
+                ],
+            ]),
+            new RequestOptions\SelectedOffer([
+                'offerRefID' => 'OfferRef2',
+                'ownerCode' => 'AA',
+                'shoppingResponseRefID' => 'ShopRef2',
+                'selectedOfferItems' => [
+                    new RequestOptions\SelectedOfferItem([
+                        'offerItemRefId' => 'ItemRef2',
+                        'paxRefId' => ['T1'],
+                    ]),
+                ],
+            ]),
+        ],
+    ]),
+
 ------------------
 Travel_OrderCreate
 ------------------

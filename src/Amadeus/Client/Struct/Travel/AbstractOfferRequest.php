@@ -34,7 +34,17 @@ abstract class AbstractOfferRequest
      */
     protected function makePricedOffer(TravelRequest\PricedOffer $requestPricedOffer)
     {
-        return new PricedOffer($this->makeSelectedOffer($requestPricedOffer->selectedOffer));
+        $requestSelectedOffer = $requestPricedOffer->selectedOffer;
+
+        if (is_array($requestSelectedOffer)) {
+            return new PricedOffer(
+                array_map(function (TravelRequest\SelectedOffer $selectedOffer) {
+                    return $this->makeSelectedOffer($selectedOffer);
+                }, array_values($requestSelectedOffer)),
+            );
+        }
+
+        return new PricedOffer($this->makeSelectedOffer($requestSelectedOffer));
     }
 
     /**
