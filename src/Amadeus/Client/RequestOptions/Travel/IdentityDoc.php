@@ -58,6 +58,13 @@ class IdentityDoc extends LoadParamsFromArray
     public $givenName;
 
     /**
+     * Family name (surname) as printed on the document - optional.
+     *
+     * @var string|null
+     */
+    public $surname;
+
+    /**
      * Issue date (Y-m-d) - optional.
      *
      * @var \DateTime|string|null
